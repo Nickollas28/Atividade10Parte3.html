@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Contagem Regressiva</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; background:#f5f5f5; color:#222; }
+    .card { background:#fff; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.10); max-width:600px; margin:auto; }
+    h1 { margin-top:0; }
+    .linha { padding:8px 0; font-size:22px; }
+    button { margin-top:14px; padding:12px 18px; font-size:16px; border:none; border-radius:6px; background:#2b7cff; color:white; cursor:pointer; }
+    button:disabled { background:#9dbdff; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Contagem Regressiva</h1>
+    <p>Clique no botão para iniciar a contagem regressiva de 10 até 1.</p>
+
+    <button id="start">Iniciar Contagem</button>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    const botao = document.getElementById("start");
+    const tela = document.getElementById("resultado");
+
+    botao.addEventListener("click", () => {
+      tela.innerHTML = "";
+      botao.disabled = true;
+
+      for (let i = 10; i >= 1; i--) {
+        const linha = document.createElement("div");
+        linha.className = "linha";
+        linha.textContent = i;
+        tela.appendChild(linha);
+      }
+
+      const final = document.createElement("div");
+      final.className = "linha";
+      final.style.fontWeight = "bold";
+      final.textContent = "Feliz Aniversário!";
+      tela.appendChild(final);
+
+      botao.disabled = false;
+    });
+  </script>
+
+</body>
+</html>
